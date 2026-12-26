@@ -13,3 +13,7 @@ export ZDOTDIR=$DOTREPO/zsh
 # https://github.com/zimfw/zimfw?tab=readme-ov-file#set-up-zshrc
 export ZIM_HOME=$ZDOTDIR/.zim
 export ZIM_CONFIG_FILE=$ZDOTDIR/.zimrc
+
+# Keep only git messages in English, regardless of $LANG
+# Git finds no translations in this always-empty directory and falls back to English
+export GIT_TEXTDOMAINDIR=/var/empty
