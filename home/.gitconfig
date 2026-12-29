@@ -23,7 +23,6 @@
   followTags = true
 [fetch]
   prune = true
-  pruneTags = true
   all = true
 [help]
   autocorrect = prompt
@@ -36,14 +35,11 @@
   updateRefs = true
 [mergetool]
   keepBackup = true
-[filter "media"]
-  clean = git-media-clean %f
-  smudge = git-media-smudge %f
 [pager]
   diff = diff-so-fancy | less --tabs=4 -RFX
   show = diff-so-fancy | less --tabs=4 -RFX
 [color]
-  ui = always
+  ui = auto
 [color "diff"]
   meta = yellow bold
   commit = green bold
