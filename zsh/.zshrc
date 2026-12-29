@@ -14,7 +14,17 @@ eval "$(starship init zsh)"
 # Enable prompt to customize themes
 autoload -Uz promptinit; promptinit
 
-# Enable auto completion after loading zsh plugins
+# Install missing modules and update $ZIM_HOME/init.zsh if missing or outdated.
+if [[ ! $ZIM_HOME/init.zsh -nt $ZIM_CONFIG_FILE ]]; then
+  source_if_exists "$HOMEBREW_PREFIX/opt/zimfw/share/zimfw.zsh" init
+fi
+
+# Make zsh-completions visible to compinit, which only scans fpath once.
+# The other modules are initialized at the end because they wrap existing widgets
+typeset -U fpath
+fpath=("$ZIM_HOME/modules/zsh-completions/src" $fpath)
+
+# Enable auto completion
 autoload -Uz compinit
 if [[ -d /opt/homebrew && ! -O /opt/homebrew ]]; then
   compinit -u
@@ -43,11 +53,6 @@ source_if_exists "$DOTREPO/zsh/extra.zsh"
 for file in $HOME/.{local,variables}; do
   source_if_exists "$file"
 done
-
-# Install missing modules and update $ZIM_HOME/init.zsh if missing or outdated.
-if [[ ! $ZIM_HOME/init.zsh -nt $ZIM_CONFIG_FILE ]]; then
-  source_if_exists "$HOMEBREW_PREFIX/opt/zimfw/share/zimfw.zsh" init
-fi
 
 # Initialize zim modules.
 source_if_exists "$ZIM_HOME/init.zsh"
