@@ -17,14 +17,12 @@ alias rm='rm -i -v'
 # -v    Cause cp to be verbose, showing files as they are copied.
 alias cp='cp -v'
 
-alias ip='dig +short myip.opendns.com @resolver1.opendns.com'
 alias dig='dig +nocmd any +multiline +noall +answer'
 alias dsstore="find . -name '*.DS_Store' -type f -ls -delete"
 alias diskspace='df -P -kHl'
 alias apps='\ls -1 /Applications | sed s/.app// | fzf'
 alias repos='ghq list -p | fzf'
 alias repo='cd $(repos)'
-alias vscode='code $(repos)'
 alias reload='exec -l $SHELL'
 
 app() {
@@ -82,15 +80,4 @@ cleanup_zsh() {
   for zsh_tmp in "${ZSH_TMPS[@]}"; do
     find "$ZDOTDIR" -name "$zsh_tmp" -type f -ls -delete
   done
-}
-
-trash() {
-  mv "$1" "$HOME/.Trash/"
-}
-
-compare() {
-  echo "original size (bytes): $(cat "$1" | wc -c)"
-  echo "    gzip size (bytes): $(gzip -c "$1" | wc -c)"
-  echo "  zopfli size (bytes): $(zopfli -c "$1" | wc -c)"
-  echo "  brotli size (bytes): $(bro --input "$1" | wc -c)"
 }

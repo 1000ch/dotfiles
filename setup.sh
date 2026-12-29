@@ -1,4 +1,6 @@
-#!/bin/sh
+#!/bin/bash
+
+set -eu
 
 recreate_symlink() {
   if [ -L "$2" ]; then
@@ -11,7 +13,7 @@ recreate_symlink() {
 
 # This has to be executed inside dotfiles repository location
 # `.zshenv` exports the same but it's not sure `.zshenv` is loaded
-DOTREPO="$(cd $(dirname $0); pwd)"
+DOTREPO="$(cd "$(dirname "$0")" && pwd)"
 
 # `zsh/.zshenv` will be specifically symlinked to $HOME/.zshenv
 # This is to put `.zshenv` under $ZDOTDIR instead of $DOTREPO/home

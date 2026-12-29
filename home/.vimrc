@@ -50,7 +50,6 @@ endif
 
 call dein#begin('~/.vim')
 
-call dein#add('Shougo/neocomplete.vim')
 call dein#add('scrooloose/nerdtree')
 call dein#add('jistr/vim-nerdtree-tabs')
 call dein#add('vim-syntastic/syntastic')
@@ -69,8 +68,7 @@ autocmd FileType javascript setlocal omnifunc=javascriptcomplete#CompleteJS
 autocmd FileType python setlocal omnifunc=pythoncomplete#Complete
 autocmd FileType xml setlocal omnifunc=xmlcomplete#CompleteTags
 
-" NeoComplete
-let g:neocomplete#enable_at_startup = 1
+" Completion popup
 inoremap <expr><TAB>  pumvisible() ? "\<C-n>" : "\<TAB>"
 
 " NERDTree
@@ -91,6 +89,3 @@ let g:syntastic_always_populate_loc_list = 1
 let g:syntastic_auto_loc_list = 1
 let g:syntastic_check_on_open = 1
 let g:syntastic_check_on_wq = 0
-
-" powerline
-set rtp+=~/.vim/repos/github.com/powerline/powerline/powerline/bindings/vim
