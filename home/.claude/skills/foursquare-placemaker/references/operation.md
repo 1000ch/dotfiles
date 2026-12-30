@@ -63,6 +63,7 @@ orca computer set-value --app com.brave.Browser --window-id <id> --element-index
 - **投票の記録**: ホームの My Contributions → History → Existing Places に、項目ごとの Accept / Reject と採否が出る。表示まで数秒かかる。作業の最後に、意図した投票だけが載っているかを確かめる。
 - **自分の提案の結果**: 同じ画面の Filter で Proposed by user を選ぶ。All votes の Rejected には、自分が正しく却下した他人の提案も混ざる。Next と Rows per page は Computer Use では動かなかったので、2 ページ目以降はユーザーに開いてもらう。
 - **場所を指定して開く**: 一覧の検索欄に名前を入れ、候補から住所の合うものを選ぶ。候補に出ない場所もあり、その場合は履歴の場所名のリンクから開く。
+- **編集フォーム**: レビュー画面の「View/Edit this Place」で「Suggest an Edit」が開き、今の登録値を欄ごとに読める。住所は Address / Cross Street / Locality (City) / Region (State) / Postal Code に分かれている。読むだけなら「Cancel」で閉じ、「Apply」は押さない。
 - **Filter**: 種類で絞り込める（Info / Hours / Mislocated / Chains / Categories / Flagged など）。ピン位置を避けるには Info か Hours を選ぶ。結果には他の種類も混ざる。
 
 **未確認**: × の働き、保存後に取り消せるか、重複・閉店など Flagged の画面。保存後は取り消せないものとして扱う。
