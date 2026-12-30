@@ -66,4 +66,4 @@ orca computer set-value --app com.brave.Browser --window-id <id> --element-index
 - **編集フォーム**: レビュー画面の「View/Edit this Place」で「Suggest an Edit」が開き、今の登録値を欄ごとに読める。住所は Address / Cross Street / Locality (City) / Region (State) / Postal Code に分かれている。読むだけなら「Cancel」で閉じ、「Apply」は押さない。
 - **Filter**: 種類で絞り込める（Info / Hours / Mislocated / Chains / Categories / Flagged など）。ピン位置を避けるには Info か Hours を選ぶ。結果には他の種類も混ざる。
 
-**未確認**: × の働き、保存後に取り消せるか、重複・閉店など Flagged の画面。保存後は取り消せないものとして扱う。
+**未確認**: × の働き（公式の説明にある「該当しない」の可能性があるが、確かめるまで使わない）、保存後に取り消せるか、重複・閉店など Flagged の画面。保存後は取り消せないものとして扱う。
